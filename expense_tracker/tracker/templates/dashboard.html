@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2 class="page-title">Dashboard</h2>
+
+<div class="summary-cards">
+
+    <div class="card income-card">
+        <h4>Total Income</h4>
+        <h2>Rs. {{ total_income|floatformat:2 }}</h2>
+    </div>
+
+    <div class="card expense-card">
+        <h4>Total Expense</h4>
+        <h2>Rs. {{ total_expense|floatformat:2 }}</h2>
+    </div>
+
+    <div class="card balance-card">
+        <h4>Balance</h4>
+        <h2>Rs. {{ balance|floatformat:2 }}</h2>
+    </div>
+
+</div>
+
+<h3 class="section-title">Recent Transactions</h3>
+
+<table class="transaction-table">
+
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>Description</th>
+            <th>Category</th>
+            <th class="amount-col">Amount</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for t in transactions %}
+        <tr>
+            <td>{{ t.date }}</td>
+            <td>{{ t.description }}</td>
+            <td>
+                <span class="category-badge {% if t.category.is_income %}income-badge{% else %}expense-badge{% endif %}">
+                    {{ t.category }}
+                </span>
+            </td>
+
+            <td class="amount-col {% if t.category.is_income %}text-income{% else %}text-expense{% endif %}">
+                Rs. {{ t.amount|floatformat:2 }}
+            </td>
+        </tr>
+
+        {% empty %}
+
+        <tr>
+            <td colspan="4" class="no-data">No transactions found</td>
+        </tr>
+
+        {% endfor %}
+    </tbody>
+
+</table>
+
+{% endblock %}

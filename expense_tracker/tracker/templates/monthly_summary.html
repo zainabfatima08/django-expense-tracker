@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2 class="page-title">Monthly Summary - {{ month }} {{ year }}</h2>
+
+<div class="summary-cards">
+    <div class="card income-card">
+
+        <h4>Income</h4>
+        <h2>Rs. {{ total_income|floatformat:2 }}</h2>
+
+    </div>
+
+    <div class="card expense-card">
+        <h4>Expense</h4>
+        <h2>Rs. {{ total_expense|floatformat:2 }}</h2>
+    </div>
+
+    <div class="card balance-card">
+        <h4>Balance</h4>
+        <h2>Rs. {{ balance|floatformat:2 }}</h2>
+    </div>
+
+</div>
+
+<div class="charts-container">
+
+    <div class="chart-box">
+        <h4 class="chart-title">Income by Category</h4>
+        <canvas id="incomeChart"
+                data-labels='{{ income_labels|safe }}'
+                data-values='{{ income_values|safe }}'>
+        </canvas>
+    </div>
+
+    <div class="chart-box">
+        <h4 class="chart-title">Expense by Category</h4>
+        <canvas id="expenseChart"
+                data-labels='{{ expense_labels|safe }}'
+                data-values='{{ expense_values|safe }}'>
+        </canvas>
+    </div>
+
+</div>
+{% endblock %}
+
+<!--------- Create Doughnut Chart -------->
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+
+    function createDoughnutChart(canvasId, colors) {
+        const canvas = document.getElementById(canvasId);
+        if (!canvas) return;
+
+        const labels = JSON.parse(canvas.dataset.labels);
+        const values = JSON.parse(canvas.dataset.values);
+
+        new Chart(canvas, {
+            type: 'doughnut',
+            data: {
+                labels: labels,
+                datasets: [{
+                    data: values,
+                    backgroundColor: colors,
+                    borderWidth: 2,
+                    borderColor: '#fff'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: { padding: 20, font: { size: 14 } }
+                    }
+                }
+            }
+        });
+    }
+
+    createDoughnutChart('incomeChart', ['#27ae60','#17a2b8','#ffc107','#20c997','#6f42c1','#fd7e14']);
+    createDoughnutChart('expenseChart', ['#e74c3c','#c0392b','#fd7e14','#f39c12','#8e44ad','#95a5a6']);
+});
+</script>
+
+{% endblock %}

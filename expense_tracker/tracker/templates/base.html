@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+
+<!--------------NAVBAR--------------->
+
+<body>
+
+    <nav class="navbar">
+        <div class="container">
+
+            <a href="{% url 'dashboard' %}" class="brand"> Expense Tracker</a>
+
+            <div class="nav-links">
+                <a href="{% url 'dashboard' %}" class="nav-btn">Dashboard</a>
+                <a href="{% url 'add_transaction' %}" class="nav-btn add-btn">+ Add Transaction</a>
+                <a href="{% url 'monthly_summary_current' %}" class="nav-btn">Monthly Summary</a>
+            </div>
+
+        </div>
+    </nav>
+
+    <div class="main-content">
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        {% block content %}{% endblock %}
+        {% block scripts %}{% endblock %}
+
+    </div>
+</body>
+</html>
